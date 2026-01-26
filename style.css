@@ -8,6 +8,17 @@ body {
     box-sizing: border-box;
 }
 
+.hidden {
+    display: none !important;
+}
+
+#auto-mode-btn.active {
+    filter: grayscale(0%);
+    opacity: 1;
+    border-color: #00bfff;
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+}
+
 #options {
     display: flex;
     flex-direction: column;
