@@ -3,6 +3,7 @@ let currentLang = navigator.language.startsWith('ko') ? 'ko' :
 let manuallyDisabled = new Set();
 let selectedUnits = new Set(); 
 let isLobsterActive = false;
+let isAutoMode = false;
 let isHat1Active = false;
 let isHat2Active = false;
 let itemUnits = { 1: null, 2: null};
@@ -43,6 +44,27 @@ function init() {
             hatBtn2.classList.toggle('active');
             if (isHat2Active) selectedUnits.add('Knight');
             else selectedUnits.delete('Knight');
+            updateStatus();
+        };
+    }
+
+    const autoBtn = document.getElementById('auto-mode-btn');
+    if (autoBtn) {
+        autoBtn.onclick = () => {
+            isAutoMode = !isAutoMode;
+            autoBtn.classList.toggle('active'); // 버튼 불이 들어오게 하는 부분
+
+            const sections = document.querySelectorAll('.unit-group');
+            const legendarySection = sections[1]; 
+            const mythicSection = sections[2];
+
+            if (isAutoMode) {
+                if (legendarySection) legendarySection.classList.add('hidden');
+                if (mythicSection) mythicSection.classList.add('hidden');
+            } else {
+                if (legendarySection) legendarySection.classList.remove('hidden');
+                if (mythicSection) mythicSection.classList.remove('hidden');
+            }
             updateStatus();
         };
     }
@@ -127,7 +149,7 @@ function updateStatus() {
                 const canUnlock = unit.requires.every(reqId => selectedUnits.has(reqId));
                 if (canUnlock) {
                     card.classList.replace('locked', 'unlocked');
-                    if (!selectedUnits.has(unit.id) && !manuallyDisabled.has(unit.id)) {
+                    if (!isAutoMode && !selectedUnits.has(unit.id) && !manuallyDisabled.has(unit.id)) {
                         selectedUnits.add(unit.id);
                     }
                 } else {
