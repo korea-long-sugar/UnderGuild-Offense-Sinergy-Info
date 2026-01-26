@@ -73,7 +73,7 @@ const synergyData = {
     "VitalPotion": { goals: [2, 3] },
     "AbundantOrcBarrel": { goals: [2, 3] },
     "GiantFootprint": { goals: [2, 3] },
-    "Medic": { goals: [2, 2] },
+    "Medic": { goals: [2, 3] },
     "Necromancy": { goals: [2, 3] },
     "DarkEnergy": { goals: [2, 3] },
     "Tentacle": { goals: [2, 3] },
@@ -81,3 +81,4 @@ const synergyData = {
     "CoverFire": { goals: [3, 5] },
     "AssaultSquad": { goals: [3, 5] }
 }
+
